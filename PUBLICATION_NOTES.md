@@ -23,4 +23,8 @@ Bu kopya çalışan yerel kurulumdan ayrıdır. Canlı Kubernetes deployment'lar
 
 ## Yayın durumu
 
-Bu dosya bir GitHub yüklemesinin tamamlandığına dair kanıt değildir. Uzak depo oluşturulması ve push için hesap yetkilendirmesi, hassas dosya taramasının tamamlanması ve uzak commit'in ayrıca okunarak doğrulanması gerekir.
+Depo `reyhantunc/mergen` adıyla herkese açık oluşturuldu. Yayınlanan ilk commit `3ee510ed0de6a0aa602e4490a0e15e7deea1d2fc`; GitHub `main` ref'i yerel commit ile karşılaştırılarak eşleştiği doğrulandı. Son kaynak snapshot'ı Gitleaks taramasından bulgu olmadan geçti; bu, her olası gizli bilgi biçiminin bulunabildiği garantisi değildir.
+
+GitHub'dan kimlik bilgisi gerektirmeden temiz bir kopya indirildi. Bu kopyada `run.sh up` yeni `.env` ve boş, bağımsız veritabanıyla çalıştırıldı: migration exit code 0 ile tamamlandı; PostgreSQL, API ve web sağlıklı duruma geldi. Başlatıcı 2/2 test geçti; HTTP smoke test 371 gerçek haberle geçti. Ardından `run.sh down` çalıştırıldı ve test projesinde çalışan konteyner kalmadığı doğrulandı. Bu doğrulama aynı makinede mevcut Docker/Flutter indirme önbelleklerini kullanmıştır; başka işletim sistemleri test edilmiş sayılmaz.
+
+Kaynak kod için genel açık kaynak lisansı henüz seçilmedi. Üçüncü taraf varlıkların atıf ve lisans kayıtları korunmuştur.
