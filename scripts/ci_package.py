@@ -42,7 +42,7 @@ def normalize_archive(source, output, commit):
                for name in references):
             raise ValueError("missing or unsafe Docker payload reference")
         wanted.update(references)
-    with tarfile.open(source, "r|*") as incoming, tarfile.open(output, "w|gz") as outgoing:
+    with tarfile.open(str(source), "r|*") as incoming, tarfile.open(str(output), "w|gz") as outgoing:
         for member in incoming:
             if member.name in wanted:
                 clean = tarfile.TarInfo(member.name)
