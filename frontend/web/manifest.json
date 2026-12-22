@@ -1,0 +1,12 @@
+{
+  "name": "Mergen • Haber radarı",
+  "short_name": "Mergen",
+  "lang": "tr",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b1018",
+  "theme_color": "#0b1018",
+  "description": "Farklı kaynaklar, tek bir haber akışı.",
+  "prefer_related_applications": false,
+  "icons": [{"src": "mergen.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "cycleNote": "Bu yedi karakterlik havuz Türkiye saatiyle (UTC+03) takvim tarihine göre sırayla gösterilir ve havuz bitince tekrar eder; yılın her günü için ayrı bir karakter içermez. Seçki, farklı dönem ve bölgelerin mit, destan ve inanç anlatılarından oluşur; tek ve değişmez bir Türk mitolojisi kanonu ya da tarihsel olay kaydı değildir.",
+  "characters": [
+    {
+      "id": "umay",
+      "name": "Umay",
+      "tradition": "Eski Türk yazıtları; Güney Sibirya ve Hakas inanç gelenekleri",
+      "summary": "Umay, Eski Türk yazıtlarında adı geçen ve sonraki Sibirya Türk geleneklerinde de izlenen kutsal bir varlıktır. Araştırmalarda çoğunlukla gebelik, doğum ve çocukların korunmasıyla ilişkilendirilir. Bu anlatılarda çocuğa yaşam veren kut ile bağı, onun yalnızca bir anne benzetmesinden ibaret olmadığını gösterir.\n\nHakas inanışlarında Umay ile çocuk ruhu arasında özel bir bağ kurulur. Ancak her dönemde aynı biçimde tanımlandığı düşünülmemelidir. Altın Köl I yazıtındaki Umay Beg ifadesinin okunması ve anlamı da araştırmacılar arasında tartışmalıdır.",
+      "sources": [
+        {
+          "title": "Altın Köl I (E 28) Yazıtında Geçen Umay Beg İfadesi Üzerine",
+          "author": "Nükhet Okutan Davletov; Timur B. Davletov",
+          "url": "https://bilig.yesevi.edu.tr/yonetim/icerik/makaleler/7537-published.pdf",
+          "locator": "s. 79, 81–83; Öz ve Giriş"
+        }
+      ]
+    },
+    {
+      "id": "ulgen",
+      "name": "Ülgen",
+      "tradition": "Altay Türklerinin yaratılış anlatıları ve kayçılık geleneği",
+      "summary": "Ülgen, Altay Türklerinin bazı yaratılış anlatılarında gökle ve iyilikle ilişkilendirilen tanrısal bir figürdür. İbrahim Dilek’in aktardığı bir anlatıda dünya ve insanın yaratılmasında Erlik ile birlikte yer alır. Bu, ikisinin aynı değerleri temsil ettiği anlamına gelmez; anlatı onları karşıt yönleriyle ele alır.\n\nBaşka bir Altay yaratılış aktarımında ise Ak Ana, Ülgen’e yaratma konusunda yol gösterir. Bu farklılıklar önemlidir: Ülgen’in rolü bütün Türk toplulukları için değişmez bir tanım değil, belirli anlatıların içindeki mitolojik bir konumdur.",
+      "sources": [
+        {
+          "title": "Altay Türk Kayçılık Geleneği ve Kayçı N. U. Ulagaşev",
+          "author": "İbrahim Dilek",
+          "url": "https://dergipark.org.tr/tr/download/article-file/136260",
+          "locator": "s. 328–329; Düalist Tanrı Motifi (Ülgen Erlik)"
+        },
+        {
+          "title": "Türklerdeki Evren Anlayışının Mezopotamya Mitolojik Anlatımlarıyla Mukayesesi",
+          "author": "Ercüment Yıldırım",
+          "url": "https://bilig.yesevi.edu.tr/yonetim/icerik/makaleler/1809-published.pdf",
+          "locator": "s. 58; Verbitskiy’in derlediği Altay yaratılış anlatımı"
+        }
+      ]
+    },
+    {
+      "id": "erlik",
+      "name": "Erlik",
+      "tradition": "Altay Türk destanları ve yer altı dünyası anlatıları",
+      "summary": "Erlik, Altay Türk destanlarında yer altındaki karanlık dünyanın güçlü varlığı olarak görünür. Kahramanın yakınlarının onun ya da yardımcılarının eline düşmesi, bazı destanlarda yer altına yolculuğu başlatır. Burada anlatılan, tarihsel bir hükümdar değil, destanın korku ve mücadele dünyasına ait mitolojik bir kişiliktir.\n\nİbrahim Dilek’in incelediği örneklerde kahramanlar Erlik’i yenerek tutsakları kurtarır, fakat onu öldürmez. Böylece mücadele yalnızca düşmanı yok etmekten ibaret kalmaz. Bu tasvir, özellikle incelenen Altay destanlarına aittir; bütün Türk anlatılarına aynı biçimde uygulanmamalıdır.",
+      "sources": [
+        {
+          "title": "Altay Türk Kayçılık Geleneği ve Kayçı N. U. Ulagaşev",
+          "author": "İbrahim Dilek",
+          "url": "https://dergipark.org.tr/tr/download/article-file/136260",
+          "locator": "s. 328–331; Düalist Tanrı Motifi (Ülgen Erlik), özellikle s. 329–330"
+        }
+      ]
+    },
+    {
+      "id": "ak-ana",
+      "name": "Ak Ana",
+      "tradition": "Altay yaratılış anlatısı; Verbitskiy derlemesinin akademik aktarımı",
+      "summary": "Ak Ana, Ak Ene adıyla da anılan ve bir Altay yaratılış anlatısında suyun içinden beliren dişi figürdür. Ercüment Yıldırım’ın aktardığı metinde Ülgen yaratmanın yolunu ararken ona yol gösterir. Ardından yeniden suya çekilir; anlatıdaki belirgin işlevi, yaratma eylemini mümkün kılan bilgiyi sunmasıdır.\n\nBu kısa sahne, Ak Ana’yı bütün Türk topluluklarının ortak ve değişmez baştanrıçası saymak için yeterli değildir. Aktarım, on dokuzuncu yüzyılda derlenen bir yaratılış anlatısına dayanır; aynı çalışmada başka inançların etkisine de dikkat çekilir.",
+      "sources": [
+        {
+          "title": "Türklerdeki Evren Anlayışının Mezopotamya Mitolojik Anlatımlarıyla Mukayesesi",
+          "author": "Ercüment Yıldırım",
+          "url": "https://bilig.yesevi.edu.tr/yonetim/icerik/makaleler/1809-published.pdf",
+          "locator": "s. 58–59; Verbitskiy’in derlediği Altay yaratılış anlatımı"
+        }
+      ]
+    },
+    {
+      "id": "tepegoz",
+      "name": "Tepegöz",
+      "tradition": "Oğuz / Dede Korkut; Basat’ın Tepegöz’ü Öldürdüğü Boy",
+      "summary": "Tepegöz, Dede Korkut’un Oğuz anlatılarında toplumun başına bela olan tek gözlü devdir. Annesi bir peri, babası bir çoban olarak anlatılır. Aruz’un evinde büyütülmeye çalışılsa da insanlara zarar verir ve sonunda Basat’ın karşısına çıktığı olağanüstü düşmana dönüşür.\n\nEce Yurtseven, Tepegöz’ü insan, doğa ve toplum arasındaki çatışmalar üzerinden inceler; Homeros’un Polyphemus’u ile de karşılaştırır. Bu benzerlik, iki karakteri özdeş saymak ya da anlatının hangi yönde aktarıldığını kesinleştirmek değildir. Tepegöz burada tarihsel kişi değil, destansı bir varlıktır.",
+      "sources": [
+        {
+          "title": "“Basat’ın Tepegöz’ü Öldürdüğü Boy” Adlı Dede Korkut Hikâyesinde Bir Kiklop Olarak Tepegöz",
+          "author": "Ece Yurtseven",
+          "url": "https://dergipark.org.tr/tr/download/article-file/4604926",
+          "locator": "s. 511–514, 516–517; Özet, Giriş ve Basat’ın Tepegöz’ü Öldürdüğü Boy"
+        }
+      ]
+    },
+    {
+      "id": "basat",
+      "name": "Basat",
+      "tradition": "Oğuz / Dede Korkut; Basat’ın Tepegöz’ü Öldürdüğü Boy",
+      "summary": "Basat, Dede Korkut anlatısında Aruz’un kaybolan ve aslanlar tarafından büyütülen oğludur. İnsan topluluğuna döndüğünde Dede Korkut ona ad verir. Daha sonra Oğuzları tehdit eden Tepegöz ile yüzleşir; böylece olağanüstü çocukluk öyküsü, topluluğu savunan kahramanın serüvenine bağlanır.\n\nMücadelede yalnızca kuvvet kullanmaz: Tepegöz’ün zayıf noktasını öğrenir ve mağaradan çıkmak için koyun kılığına girer. Bu olaylar, kahramanlıkla zekânın birlikte işlendiği destan sahneleridir. Basat’ı belgelenmiş bir tarih kişisi olarak değil, Oğuz anlatı geleneğinin mitolojik özellikler taşıyan kahramanı olarak okumak gerekir.",
+      "sources": [
+        {
+          "title": "“Basat’ın Tepegöz’ü Öldürdüğü Boy” Adlı Dede Korkut Hikâyesinde Bir Kiklop Olarak Tepegöz",
+          "author": "Ece Yurtseven",
+          "url": "https://dergipark.org.tr/tr/download/article-file/4604926",
+          "locator": "s. 512–514; Giriş ve Basat’ın Tepegöz’ü Öldürdüğü Boy"
+        }
+      ]
+    },
+    {
+      "id": "deli-dumrul",
+      "name": "Deli Dumrul",
+      "tradition": "Oğuz / Dede Korkut; Duha Kocaoğlu Deli Dumrul Hikâyesi",
+      "summary": "Deli Dumrul, Dede Korkut hikâyesinde kuru bir çayın üzerine kurduğu köprüyle ve Azrail’e meydan okumasıyla tanınan kahramandır. Gücüne güvenen tavrı, ölüm karşısındaki sınırlarıyla yüzleşmesine dönüşür. Bu karşılaşma, tarihsel bir ölüm vakasının kaydı değil, olağanüstü unsurlarla kurulan bir anlatıdır.\n\nNesrin Feyzioğlu, hikâyeyi fanilik, bağışlanma ve teslimiyet simgeleri üzerinden yorumlar. Dumrul’un direnişten can istemeye yönelmesi, okuru insanın ölümlülüğü üzerine düşünmeye çağırır. Buradaki okuma araştırmacının simgesel yorumudur; karakteri bütün Türk inançlarının tek ve değişmez temsilcisi saymaz.",
+      "sources": [
+        {
+          "title": "Dede Korkut Hikâyeleri’nden Duha Kocaoğlu Deli Dumrul Hikâyesi ile Basat’ın Tepegöz’ü Öldürdüğü Hikâyeye Simge ve İmgeler Bakımından Bir Yaklaşım",
+          "author": "Nesrin Feyzioğlu",
+          "url": "https://dergipark.org.tr/tr/download/article-file/31897",
+          "locator": "s. 52–54; II. Deli Dumrul Hikâyesi"
+        }
+      ]
+    }
+  ]
+}

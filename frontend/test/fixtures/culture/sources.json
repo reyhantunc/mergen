@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "retrievalNotes": "Official MEB reproduction of historical short literary excerpts; original academic research for myth paraphrases. Initial TDK URL returned 403, so Ziya Gökalp uses independently retrieved MEB source instead. HTML decoded UTF-8; PDF extracted using pdftotext -layout. Evidence files intentionally contain <=25 words per source, not full works. Prior research in culture-rails-20261207 was inspected and reused, then all final 12 source URLs were fetched live.",
+  "sources": [
+    {
+      "key": "namik-kemal",
+      "url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/turkdiliveedebiyati/11/unite3/files/basic-html/page2.html",
+      "finalUrl": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/turkdiliveedebiyati/11/unite3/files/basic-html/page2.html",
+      "retrievedAtUtc": "2026-12-08T10:57:03.802742+00:00",
+      "status": 200,
+      "responseSha256": "8074857d49f92e6f07d83f534fa7922b9c4325fde32b5f45c3ad023a32f71929",
+      "title": "Namık Kemal · MEB alıntısı",
+      "citation": 1,
+      "evidence": [
+        "Usanmaz kendini insan bilenler halka hizmetden"
+      ],
+      "evidenceFile": "evidence/namik-kemal.txt",
+      "evidenceSha256": "1cfd7bec6514ac557db4959181d719692cd908dd7b33b7973b881e9ac16921f5",
+      "contentId": "namik-kemal",
+      "author": "Namık Kemal",
+      "verifiedQuote": "Usanmaz kendini insan bilenler halka hizmetden",
+      "verification": "Each quoted line was matched verbatim in whitespace-normalized live retrieved source text; exercise item numbering excluded."
+    },
+    {
+      "key": "ziya-pasa",
+      "url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/11/turkdiliveedebiyati/files/basic-html/page141.html",
+      "finalUrl": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/11/turkdiliveedebiyati/files/basic-html/page141.html",
+      "retrievedAtUtc": "2026-12-08T10:57:03.807589+00:00",
+      "status": 200,
+      "responseSha256": "0e60efadd76e02493ebde867ffa3d64334d1a042e64df6ca44e6d9979bab5e70",
+      "title": "Ziya Paşa · MEB alıntısı",
+      "citation": 2,
+      "evidence": [
+        "Her merhemi her yâreye merhem mi sanırsın"
+      ],
+      "evidenceFile": "evidence/ziya-pasa.txt",
+      "evidenceSha256": "86533546ecf166486e06655b48330bb8e2e49e7f340e43f589fc0d786f199f70",
+      "contentId": "ziya-pasa",
+      "author": "Ziya Paşa",
+      "verifiedQuote": "Her merhemi her yâreye merhem mi sanırsın",
+      "verification": "Each quoted line was matched verbatim in whitespace-normalized live retrieved source text; exercise item numbering excluded."
+    },
+    {
+      "key": "mehmet-emin-yurdakul",
+      "url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/11/turkdiliveedebiyati/files/basic-html/page183.html",
+      "finalUrl": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/11/turkdiliveedebiyati/files/basic-html/page183.html",
+      "retrievedAtUtc": "2026-12-08T10:57:03.825416+00:00",
+      "status": 200,
+      "responseSha256": "601ad384c0563250291be32b4358c78875bbd42c342c75a32fba7be8590b87e1",
+      "title": "Mehmet Emin Yurdakul · MEB alıntısı",
+      "citation": 3,
+      "evidence": [
+        "Ben en hakîr bir insanı kardeş sayan bir rûhum;"
+      ],
+      "evidenceFile": "evidence/mehmet-emin-yurdakul.txt",
+      "evidenceSha256": "7f65981b1cbabee0d5703cdabe7b3613918867b05d4503e93277e634a0cdcab6",
+      "contentId": "mehmet-emin-yurdakul",
+      "author": "Mehmet Emin Yurdakul",
+      "verifiedQuote": "Ben en hakîr bir insanı kardeş sayan bir rûhum;",
+      "verification": "Each quoted line was matched verbatim in whitespace-normalized live retrieved source text; exercise item numbering excluded."
+    },
+    {
+      "key": "omer-seyfettin",
+      "url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/10/turkdiliveedebiyati/files/basic-html/page113.html",
+      "finalUrl": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/10/turkdiliveedebiyati/files/basic-html/page113.html",
+      "retrievedAtUtc": "2026-12-08T10:57:03.811352+00:00",
+      "status": 200,
+      "responseSha256": "fd44b1e206ec14f5caa9c1fdca1d076e48f80a9ab5aba96cfdc112f51bf58311",
+      "title": "Ömer Seyfettin · MEB alıntısı",
+      "citation": 4,
+      "evidence": [
+        "Biz teslim olanın canına kıymayız."
+      ],
+      "evidenceFile": "evidence/omer-seyfettin.txt",
+      "evidenceSha256": "3b16593c174f20d41f7295a9705133d51f6ccdb7a3cdf8a73abecd61d0e4a62b",
+      "contentId": "omer-seyfettin",
+      "author": "Ömer Seyfettin",
+      "verifiedQuote": "Biz teslim olanın canına kıymayız.",
+      "verification": "Each quoted line was matched verbatim in whitespace-normalized live retrieved source text; exercise item numbering excluded."
+    },
+    {
+      "key": "ahmet-hasim",
+      "url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/turkdiliveedebiyati/11/unite3/files/basic-html/page15.html",
+      "finalUrl": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/turkdiliveedebiyati/11/unite3/files/basic-html/page15.html",
+      "retrievedAtUtc": "2026-12-08T10:57:03.818008+00:00",
+      "status": 200,
+      "responseSha256": "3e99ff0e7d23abbfcd2a73eea746d655a27449451c8a6bcf835fa1ca1caf637f",
+      "title": "Ahmet Haşim · MEB alıntısı",
+      "citation": 5,
+      "evidence": [
+        "Ağır ağır çıkacaksın bu merdivenlerden"
+      ],
+      "evidenceFile": "evidence/ahmet-hasim.txt",
+      "evidenceSha256": "20c30c20d646df22f57a2ffbfa170d117d6a3e47dabe082f0c081b209265b0e6",
+      "contentId": "ahmet-hasim",
+      "author": "Ahmet Haşim",
+      "verifiedQuote": "Ağır ağır çıkacaksın bu merdivenlerden",
+      "verification": "Each quoted line was matched verbatim in whitespace-normalized live retrieved source text; exercise item numbering excluded."
+    },
+    {
+      "key": "ziya-gokalp",
+      "url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/calisma_defteri/f2/11/edebiyat/files/basic-html/page6.html",
+      "finalUrl": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/calisma_defteri/f2/11/edebiyat/files/basic-html/page6.html",
+      "retrievedAtUtc": "2026-12-08T10:57:20.256432+00:00",
+      "status": 200,
+      "responseSha256": "a7a9e311972f7fd40f92166ca8ba0bb19c33f401958f5b4e9a56475b3f10b03d",
+      "title": "Ziya Gökalp · MEB alıntısı",
+      "citation": 6,
+      "evidence": [
+        "Güzel dil Türkçe bize,",
+        "Başka dil gece bize."
+      ],
+      "evidenceFile": "evidence/ziya-gokalp.txt",
+      "evidenceSha256": "cad632497dc6bb5a831bab4c506068e53e1b073e5d53a0db46c3ac3654960510",
+      "contentId": "ziya-gokalp",
+      "author": "Ziya Gökalp",
+      "verifiedQuote": "Güzel dil Türkçe bize,\nBaşka dil gece bize.",
+      "verification": "Each quoted line was matched verbatim in whitespace-normalized live retrieved source text; exercise item numbering excluded."
+    },
+    {
+      "key": "akif",
+      "url": "https://ilkadim.meb.gov.tr/meb_iys_dosyalar/2020_04/22150021_istiklalmarsi_metin.pdf",
+      "finalUrl": "https://ilkadim.meb.gov.tr/meb_iys_dosyalar/2020_04/22150021_istiklalmarsi_metin.pdf",
+      "retrievedAtUtc": "2026-12-08T10:57:03.966528+00:00",
+      "status": 200,
+      "responseSha256": "9f44d3bdcead416798f08c4f437c3829e872028378fdbc3b37e0a797e8003a0d",
+      "title": "Mehmet Âkif Ersoy · MEB alıntısı",
+      "citation": 7,
+      "evidence": [
+        "Ben ezelden beridir hür yaşadım, hür yaşarım."
+      ],
+      "evidenceFile": "evidence/akif.txt",
+      "evidenceSha256": "b57fd923c0770b3741f174dbc692328f1b6398338ae6324d6b6b4adf248cc3c3",
+      "contentId": "mehmet-akif-ersoy",
+      "author": "Mehmet Âkif Ersoy",
+      "verifiedQuote": "Ben ezelden beridir hür yaşadım, hür yaşarım.",
+      "verification": "Each quoted line was matched verbatim in whitespace-normalized live retrieved source text; exercise item numbering excluded."
+    },
+    {
+      "key": "umay",
+      "url": "https://bilig.yesevi.edu.tr/yonetim/icerik/makaleler/7537-published.pdf",
+      "finalUrl": "https://bilig.yesevi.edu.tr/files/articles/1577/blg-23-007537-yayin-dosyasi.pdf",
+      "retrievedAtUtc": "2026-12-08T10:57:05.156676+00:00",
+      "status": 200,
+      "responseSha256": "ca87bee5d3fe64770685945f43d1fd5e462f45af1f341ecd862f8eca4e371ea3",
+      "title": "Altın Köl I (E 28) Yazıtında Geçen Umay Beg İfadesi Üzerine",
+      "citation": 8,
+      "evidence": [
+        "Umay, sıklıkla hamile ve lohusa kadınları koruyan",
+        "umay beg ifadesinin anlamı üzerinde bir fikir birliğine varılamadığı"
+      ],
+      "evidenceFile": "evidence/umay.txt",
+      "evidenceSha256": "e7cce124e68e10fc5d486e03fadfe6ce4d40e24a71eb592940079779a9607b49"
+    },
+    {
+      "key": "creation",
+      "url": "https://bilig.yesevi.edu.tr/yonetim/icerik/makaleler/1809-published.pdf",
+      "finalUrl": "https://bilig.yesevi.edu.tr/files/articles/192/blg-17-001809-yayin-dosyasi.pdf",
+      "retrievedAtUtc": "2026-12-08T10:57:04.760790+00:00",
+      "status": 200,
+      "responseSha256": "2d31c80d142533bbc45200126b91b3f84a522ef01002a54c962a10da624fe5a3",
+      "title": "Türklerdeki Evren Anlayışının Mezopotamya Mitolojik Anlatımlarıyla Mukayesesi",
+      "citation": 9,
+      "evidence": [
+        "Bir Ak-Ana (Ak-Ene) var idi, yaşardı su içinde,",
+        "Ak-Ana bunu dedi, sonra kayboluverdi, Denize dalıp gitti, bilinmez oluverdi."
+      ],
+      "evidenceFile": "evidence/creation.txt",
+      "evidenceSha256": "a43f0822674903a849fd473c0a1c453673a9002e5f8700389e464855dce2ebfa"
+    },
+    {
+      "key": "erlik",
+      "url": "https://dergipark.org.tr/tr/download/article-file/136260",
+      "finalUrl": "https://dergipark.org.tr/tr/download/article-file/136260",
+      "retrievedAtUtc": "2026-12-08T10:57:07.411506+00:00",
+      "status": 200,
+      "responseSha256": "4fe7f81ba02b78a0565076798066c1ff3f50c634f9301bf9aa6321ee34b9c4ee",
+      "title": "Altay Türk Kayçılık Geleneği ve Kayçı N. U. Ulagaşev",
+      "citation": 10,
+      "evidence": [
+        "Tanrı Ülgen (Altay-Kuday) gökte, Erlik ise yer altındaki karanlık aleme oturur."
+      ],
+      "evidenceFile": "evidence/erlik.txt",
+      "evidenceSha256": "3f172bb0f39b6a65023a8cd0e10972d870b177bbd36d0da7efcc417420045696"
+    },
+    {
+      "key": "tepegoz",
+      "url": "https://dergipark.org.tr/tr/download/article-file/4604926",
+      "finalUrl": "https://dergipark.org.tr/tr/download/article-file/4604926",
+      "retrievedAtUtc": "2026-12-08T10:57:05.546738+00:00",
+      "status": 200,
+      "responseSha256": "512ceea20df48e6414d7a7b262647cea6f7c6e13a30011749573c2d5e215b0de",
+      "title": "“Basat’ın Tepegöz’ü Öldürdüğü Boy” Adlı Dede Korkut Hikâyesinde Bir Kiklop Olarak Tepegöz",
+      "citation": 11,
+      "evidence": [
+        "Bu oğlanı bulan aslanlar onu götürmüş ve ormanda büyütmüşlerdir.",
+        "oğlanın adını Basat koymuştur."
+      ],
+      "evidenceFile": "evidence/tepegoz.txt",
+      "evidenceSha256": "ecf1d3787fc84e03a98c52da52037f5ee084c1560358d1a2cc20fe97595dee9d"
+    },
+    {
+      "key": "dumrul",
+      "url": "https://dergipark.org.tr/tr/download/article-file/31897",
+      "finalUrl": "https://dergipark.org.tr/tr/download/article-file/31897",
+      "retrievedAtUtc": "2026-12-08T10:57:05.396786+00:00",
+      "status": 200,
+      "responseSha256": "8333f166d32b4d32d46c00e3d65a6ccb8a68bcf3a8e271c5c6f7f6ddb47854cc",
+      "title": "Dede Korkut Hikâyeleri’nden Duha Kocaoğlu Deli Dumrul Hikâyesi ile Basat’ın Tepegöz’ü Öldürdüğü Hikâyeye Simge ve İmgeler Bakımından Bir Yaklaşım",
+      "citation": 12,
+      "evidence": [
+        "Hikâyede Dumrul, fanilikle ölümsüzlük çatışmasının tam ortasındadır.",
+        "susuz çay ve üzerindeki köprü"
+      ],
+      "evidenceFile": "evidence/dumrul.txt",
+      "evidenceSha256": "19ce15de2734497950b8cc02e3e60a5c705f5aaf8346dc2837e241df518c586b"
+    }
+  ]
+}

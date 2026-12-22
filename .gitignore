@@ -1,0 +1,31 @@
+# Credentials and local state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.db
+*.sqlite*
+*.sql
+*.dump
+*.backup
+*.log
+# Generated files
+**/bin/
+**/obj/
+**/publish/
+**/build/
+**/.dart_tool/
+**/__pycache__/
+*.pyc
+.flutter-plugins*
+**/.flutter-plugins*
+.idea/
+.vscode/
+*.iml
+.DS_Store
+# Local verification artifacts
+verification/
+**/verification/

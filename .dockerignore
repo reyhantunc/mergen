@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+**/bin
+**/obj
+**/publish
+**/.dart_tool
+**/__pycache__
+**/verification
+**/*.log
+**/*.dump
+**/*.sql
+**/*.pem
+**/*.key
+.idea
+.vscode

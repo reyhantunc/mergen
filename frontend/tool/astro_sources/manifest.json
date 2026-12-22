@@ -1,0 +1,247 @@
+{
+  "documentation": "https://aa.usno.navy.mil/data/api",
+  "moon_time_basis": "Universal Time (UT), as documented by USNO",
+  "seasons_time_basis": "UTC, tz=0, dst=false",
+  "local_display": "Turkey UTC+03, minute resolution; no sub-second UT/UTC correction",
+  "supported_turkey_years": [
+    2026,
+    2027,
+    2028
+  ],
+  "neighbor_years": [
+    2025,
+    2029
+  ],
+  "responses": [
+    {
+      "file": "moon-2025.json",
+      "url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2025",
+      "final_url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2025",
+      "retrieved_utc": "2026-12-07T13:23:57+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:23:57 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "6188",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "1a1a557547cf93950aa5408d8a8bd70e316316923c1d39a05f6497d98d4e6aae"
+    },
+    {
+      "file": "seasons-2025.json",
+      "url": "https://aa.usno.navy.mil/api/seasons?year=2025&tz=0&dst=false",
+      "final_url": "https://aa.usno.navy.mil/api/seasons?year=2025&tz=0&dst=false",
+      "retrieved_utc": "2026-12-07T13:23:58+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:23:58 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "829",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "9241d0784cc11af373c3e6719c7b03c75383245cbe11f3d2d27f34d0278d05a9"
+    },
+    {
+      "file": "moon-2026.json",
+      "url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+      "final_url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+      "retrieved_utc": "2026-12-07T13:23:59+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:23:59 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "6308",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "8e063694ffbf6cb49a650875f4bf1df6c361f955c63886c9fccfbe8aec084fa8"
+    },
+    {
+      "file": "seasons-2026.json",
+      "url": "https://aa.usno.navy.mil/api/seasons?year=2026&tz=0&dst=false",
+      "final_url": "https://aa.usno.navy.mil/api/seasons?year=2026&tz=0&dst=false",
+      "retrieved_utc": "2026-12-07T13:24:01+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:24:00 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "829",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "1647c76a478b70bb9301a88e353de7e0f2bdff78b63a92bb692c0262f41dca2a"
+    },
+    {
+      "file": "moon-2027.json",
+      "url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+      "final_url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2027",
+      "retrieved_utc": "2026-12-07T13:24:02+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:24:01 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "6183",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "cd7746fc328f88e6279d0869dfb8b16d50bf87a7cd457ac67b0732f50007c560"
+    },
+    {
+      "file": "seasons-2027.json",
+      "url": "https://aa.usno.navy.mil/api/seasons?year=2027&tz=0&dst=false",
+      "final_url": "https://aa.usno.navy.mil/api/seasons?year=2027&tz=0&dst=false",
+      "retrieved_utc": "2026-12-07T13:24:03+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:24:03 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "829",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "ecf94f0452a95e43234ee21d760bb58aec24ebcf0b02bde2d305cc7f83f4e15e"
+    },
+    {
+      "file": "moon-2028.json",
+      "url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2028",
+      "final_url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2028",
+      "retrieved_utc": "2026-12-07T13:24:04+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:24:04 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "6309",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "24fd09c1a74a7c0df1557d43fc02c87a1c18ad581c8e4450d3f6cdffd48fa3cb"
+    },
+    {
+      "file": "seasons-2028.json",
+      "url": "https://aa.usno.navy.mil/api/seasons?year=2028&tz=0&dst=false",
+      "final_url": "https://aa.usno.navy.mil/api/seasons?year=2028&tz=0&dst=false",
+      "retrieved_utc": "2026-12-07T13:24:05+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:24:05 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "829",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "4890f9d9fd37ab7d5d4124cadf93830696e145299356b8137b218d2f312c8802"
+    },
+    {
+      "file": "moon-2029.json",
+      "url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2029",
+      "final_url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2029",
+      "retrieved_utc": "2026-12-07T13:24:06+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:24:06 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "6187",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "37b2a6fe33f382e585f27c24a3d28e2d117316c46b5ca3c6e777fa835c7495be"
+    },
+    {
+      "file": "seasons-2029.json",
+      "url": "https://aa.usno.navy.mil/api/seasons?year=2029&tz=0&dst=false",
+      "final_url": "https://aa.usno.navy.mil/api/seasons?year=2029&tz=0&dst=false",
+      "retrieved_utc": "2026-12-07T13:24:07+00:00",
+      "status": 200,
+      "response_headers": {
+        "Server": "nginx",
+        "Date": "Mon, 07 Dec 2026 13:24:07 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "829",
+        "Connection": "close",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "default-src 'self'; frame-ancestors 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Cache-Control": "no-cache",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Authorization, Content-Type"
+      },
+      "sha256": "2565c1d5a428a6af282d7bdf18ab52989fd02b93b186f2ae32930567b3b3dac7"
+    }
+  ]
+}

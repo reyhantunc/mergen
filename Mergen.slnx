@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/Mergen.Api/Mergen.Api.csproj" />
+    <Project Path="backend/Mergen.Tests/Mergen.Tests.csproj" />
+  </Folder>
+</Solution>
