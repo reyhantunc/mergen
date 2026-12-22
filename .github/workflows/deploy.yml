@@ -1,0 +1,88 @@
+name: CD - Approve production package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+jobs:
+  select:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ci_run_id: ${{ steps.ci.outputs.ci_run_id }}
+    steps:
+      - name: Select a successful same-commit main CI run
+        id: ci
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&head_sha=$GITHUB_SHA&status=completed&per_page=100" |
+            jq -r --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
+              [.workflow_runs[] | select(.head_sha == $sha and .head_branch == "main"
+              and .head_repository.full_name == $repo and .path == ".github/workflows/ci.yml"
+              and .conclusion == "success" and (.event == "push" or .event == "workflow_dispatch"))]
+              | max_by(.id).id // empty')
+          test -n "$run_id" || { echo 'Wait for a successful CI run for this main commit, then start a NEW deployment run.' >&2; exit 1; }
+          echo "ci_run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "Selected CI run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$run_id" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Owner approval - publish tested package for local server
+    needs: select
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    environment:
+      name: production
+      url: https://github.com/${{ github.repository }}/releases/tag/mergen-deploy-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: mergen-release-${{ github.sha }}
+          path: bundle
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.select.outputs.ci_run_id }}
+      - name: Verify exact commit, CI identity, file digests, images and additive SQL
+        env:
+          EXPECTED_CI_RUN: ${{ needs.select.outputs.ci_run_id }}
+        shell: python
+        run: |
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from cd_policy import validate_manifest, verify_bundle
+          root = Path("bundle")
+          data = validate_manifest(json.loads((root / "manifest.json").read_text()))
+          assert data["commit"] == os.environ["GITHUB_SHA"]
+          assert data["ci_run_id"] == int(os.environ["EXPECTED_CI_RUN"])
+          verify_bundle(root, data)
+      - name: Publish approved immutable handoff release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$current" = "$GITHUB_SHA" || { echo 'main changed while waiting for approval; start a NEW deployment for the new commit.' >&2; exit 1; }
+          gh release create "mergen-deploy-$GITHUB_RUN_ID" \
+            bundle/manifest.json bundle/images.tar.gz bundle/migrations.sql \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "Approved production package $GITHUB_SHA" \
+            --notes "Owner-approved handoff for commit $GITHUB_SHA. CI run ${{ needs.select.outputs.ci_run_id }}. The local pull agent separately verifies the approval and performs backup, rollout and health checks. This workflow's success means package publication, not proof of live rollout."
+          echo 'Approved package published. The local server polls every five minutes; confirm actual deployment using its state.json and journal.' >> "$GITHUB_STEP_SUMMARY"

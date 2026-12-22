@@ -1,0 +1,155 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  python:
+    name: Launcher and release tooling tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Validate launcher syntax
+        run: bash -n run.sh
+      - name: Discover all launcher and CI tooling tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      # translation/test_service.py is experimental and intentionally not blocking:
+      # test_sentence_splitting_preserves_multiline_code_verbatim is a known
+      # failure documented in PUBLICATION_NOTES.md. No models are downloaded here.
+
+  backend:
+    name: Backend tests and idempotent migrations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: mergen_ci
+          POSTGRES_USER: mergen_ci
+          POSTGRES_PASSWORD: mergen-ci-only-password # Public, isolated test fixture only.
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mergen_ci -d mergen_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      Collector__Enabled: 'false'
+      POSTGRES_DB: mergen_ci
+      POSTGRES_USER: mergen_ci
+      POSTGRES_PASSWORD: mergen-ci-only-password
+      Database__Host: localhost
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          global-json-file: global.json # SDK 10.0.402
+      - name: Test backend
+        run: dotnet test backend/Mergen.Tests/Mergen.Tests.csproj --configuration Release
+      - name: Restore pinned Entity Framework tool
+        run: dotnet tool restore --tool-manifest dotnet-tools.json
+      - name: Generate and validate idempotent migrations
+        run: |
+          mkdir -p release
+          dotnet tool run dotnet-ef migrations script --idempotent --project backend/Mergen.Api/Mergen.Api.csproj --configuration Release --output release/migrations.sql
+          python3 scripts/ci_package.py check-sql release/migrations.sql
+      - name: Apply migrations to the isolated fresh PostgreSQL service
+        run: dotnet run --project backend/Mergen.Api/Mergen.Api.csproj --configuration Release --no-build -- --migrate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mergen-migrations-${{ github.sha }}
+          path: release/migrations.sql
+          if-no-files-found: error
+          retention-days: 7
+
+  frontend:
+    name: Flutter tests and release web build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+      - name: Restore Flutter packages
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze Flutter
+        run: flutter analyze
+      - name: Test Flutter serially
+        run: flutter test --concurrency=1
+      - name: Build self-contained release web assets
+        run: flutter build web --release --no-web-resources-cdn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mergen-web-dist-${{ github.sha }}
+          path: frontend/build/web/
+          if-no-files-found: error
+          retention-days: 7
+
+  package:
+    name: Package tested main release
+    needs: [python, backend, frontend]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'reyhantunc/mergen'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: mergen-web-dist-${{ github.sha }}
+          path: frontend/build/web
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: mergen-migrations-${{ github.sha }}
+          path: release
+      - name: Build images from the tested source and web artifact
+        run: |
+          docker build --file backend/Dockerfile --tag "mergen-api:${GITHUB_SHA}" .
+          docker build --file deploy/Dockerfile.web --tag "mergen-web:${GITHUB_SHA}" .
+      - name: Save images and create integrity manifest
+        run: |
+          docker save "mergen-api:${GITHUB_SHA}" "mergen-web:${GITHUB_SHA}" --output "${RUNNER_TEMP}/images.raw.tar"
+          # Docker may also save an OCI index. containerd must see ONLY the
+          # validated Docker manifest and its payloads, never a competing index.
+          python3 scripts/ci_package.py normalize --input "${RUNNER_TEMP}/images.raw.tar" --output release/images.tar.gz --commit "$GITHUB_SHA"
+          rm -- "${RUNNER_TEMP}/images.raw.tar"
+          python3 scripts/ci_package.py manifest --directory release --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mergen-release-${{ github.sha }}
+          path: |
+            release/manifest.json
+            release/images.tar.gz
+            release/migrations.sql
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

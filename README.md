@@ -54,6 +54,14 @@ FLUTTER_BIN=/path/to/flutter/bin/flutter ./run.sh
 
 Web portu yalnızca `127.0.0.1` üzerinde açılır. PostgreSQL ve API için host portu yayımlanmaz. Bu kurulum Kubernetes, özel ağ, Tailscale veya geliştiricinin mevcut veritabanını gerektirmez. Betiği normal kullanıcı hesabınızla çalıştırın; Docker'a erişim yetkiniz olmalı.
 
+## CI/CD ve canlı dağıtım
+
+GitHub Actions iş akışları `.github/workflows` altındadır. Main'e push ve PR açılması otomatik testleri başlatır. Başarılı main koşusu commit'e bağlı bir API/web paketi üretir; canlı dağıtım için Actions içindeki **CD - Approve production package** iş akışını `main` üzerinde başlatıp **production** onay adımını reyhantunc hesabıyla ayrıca onaylamak gerekir.
+
+Mevcut sunucu onaylı paketi dışarıdan bağlantı açmadan çeker; canlı yedeği alır, imajları günceller ve sağlık kontrolü yapar. GitHub'da paket yayımlama işinin yeşil olması tek başına canlı rollout başarısı değildir. Gerçek durum sunucunun agent state/journal kayıtlarındadır. Ayrıntılar, kurulum ve geri dönüş adımları: `docs/cicd.md`.
+
+Bu repository geliştirme için ana kaynak olarak kullanılmalıdır; eski özel çalışma klasörüyle otomatik dosya senkronizasyonu yapılmaz. Canlı PostgreSQL verileri, Secret'lar ve yedekler GitHub'a yüklenmez.
+
 ## Testler
 
 Backend testleri için `global.json` ile uyumlu .NET 10 SDK; Python testleri için Python 3 gerekir.

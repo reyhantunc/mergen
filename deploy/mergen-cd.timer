@@ -1,0 +1,12 @@
+[Unit]
+Description=Check for a newly owner-approved Mergen release every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+RandomizedDelaySec=15s
+Persistent=true
+Unit=mergen-cd.service
+
+[Install]
+WantedBy=timers.target
