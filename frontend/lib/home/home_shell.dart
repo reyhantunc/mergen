@@ -101,10 +101,7 @@ class _HomeShellState extends State<HomeShell> {
                 if (mixed)
                   const MergenBrand(key: ValueKey('mergen-brand'))
                 else
-                  const Text(
-                    'MERGEN',
-                    style: TextStyle(fontSize: 12),
-                  ),
+                  const SizedBox.shrink(),
                 if (!widget.classicOnly)
                   TextButton.icon(
                     onPressed: toggle,
