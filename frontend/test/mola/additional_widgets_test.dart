@@ -114,11 +114,13 @@ void main() {
     testWidgets(
       '${kind.name} desktop Enter and button restore owned focus and caret',
       (t) async {
+        // This seed reproduces the former flaky reset answer (9).
+        final number = NumberState(answer: 42, random: Random(64));
         await mount(
           t,
           kind,
           model: kind == AdditionalGameKind.number
-              ? NumberState(answer: 42)
+              ? number
               : HangmanState(words: ['İ']),
         );
         final field = find.byKey(const ValueKey('guess-input'));
@@ -134,14 +136,27 @@ void main() {
         );
         await t.testTextInput.receiveAction(TextInputAction.done);
         await t.pump();
+        if (kind == AdditionalGameKind.number) {
+          expect(number.won, isTrue);
+          expect(t.widget<TextField>(field).enabled, isFalse);
+        }
         await tap(t, 'restart');
         await t.pump();
         input = t.widget<TextField>(field);
         expect(input.focusNode!.hasFocus, isTrue);
         expect(input.controller!.selection.isCollapsed, isTrue);
-        await t.enterText(field, kind == AdditionalGameKind.number ? '9' : 'b');
+        if (kind == AdditionalGameKind.number) {
+          expect(number.answer, 9);
+        }
+        // Focus is restored only while playing, not after a winning guess.
+        await t.enterText(field, kind == AdditionalGameKind.number ? '10' : 'b');
         await t.testTextInput.receiveAction(TextInputAction.done);
         await t.pump();
+        if (kind == AdditionalGameKind.number) {
+          expect(number.guesses, contains(10));
+          expect(number.won, isFalse);
+          expect(number.lost, isFalse);
+        }
         expect(t.widget<TextField>(field).focusNode!.hasFocus, isTrue);
       },
       variant: TargetPlatformVariant({
