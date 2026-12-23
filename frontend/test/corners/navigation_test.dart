@@ -32,7 +32,7 @@ void main() {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);
       addTearDown(t.view.resetDevicePixelRatio);
-      await t.pumpWidget(MergenApp(initialMixed: false, api: news()));
+      await t.pumpWidget(MergenApp(api: news()));
       await t.pumpAndSettle();
       expect(find.byType(SuperLigCorner), findsOneWidget);
       expect(find.byType(AtaturkCorner), findsOneWidget);
@@ -59,7 +59,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
-    await t.pumpWidget(MergenApp(initialMixed: false, api: news()));
+    await t.pumpWidget(MergenApp(api: news()));
     await t.pumpAndSettle();
     expect(find.text('Sayfa köşeleri'), findsOneWidget);
     await t.tap(find.text('Sayfa köşeleri'));

@@ -31,9 +31,7 @@ void main() {
     testWidgets(
       'homepage opens the real ${destination.$1} page and returns to news',
       (tester) async {
-        await tester.pumpWidget(
-          MergenApp(initialMixed: false, api: fakeNews()),
-        );
+        await tester.pumpWidget(MergenApp(api: fakeNews()));
         await tester.pumpAndSettle();
         final link = find.byKey(ValueKey('discovery-${destination.$1}'));
         await tester.ensureVisible(link);

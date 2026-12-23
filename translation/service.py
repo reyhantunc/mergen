@@ -59,6 +59,8 @@ class Store:
         with self.connect() as db:
             db.execute('PRAGMA journal_mode=WAL')
             db.execute('CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, fingerprint TEXT, title TEXT, summary TEXT, status TEXT, tr_title TEXT, tr_summary TEXT, error TEXT, retry REAL DEFAULT 0)')
+            if 'priority' not in {row['name'] for row in db.execute('PRAGMA table_info(jobs)')}:
+                db.execute('ALTER TABLE jobs ADD COLUMN priority INTEGER NOT NULL DEFAULT 0')
     @contextmanager
     def connect(self):
         db = sqlite3.connect(self.path, timeout=10)
@@ -66,15 +68,17 @@ class Store:
         try:
             with db: yield db
         finally: db.close()
-    def submit(self, item):
+    def submit(self, item, priority=False):
         fingerprint = hashlib.sha256(json.dumps([ENGINE,item['title'],item['summary']],ensure_ascii=False).encode()).hexdigest()
         with self.connect() as db:
             db.execute('INSERT INTO jobs (id,fingerprint,title,summary,status) VALUES (?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET fingerprint=excluded.fingerprint,title=excluded.title,summary=excluded.summary,status=excluded.status,tr_title=NULL,tr_summary=NULL,error=NULL,retry=0 WHERE jobs.fingerprint != excluded.fingerprint', (item['id'],fingerprint,item['title'],item['summary'],'pending'))
+            if priority:
+                db.execute('UPDATE jobs SET priority=1 WHERE id=?',(item['id'],))
             row = db.execute('SELECT * FROM jobs WHERE id=?',(item['id'],)).fetchone()
         return {'status':row['status'],'language':'tr','title':row['tr_title'],'summary':row['tr_summary'],'engine':ENGINE,'error':row['error']}
     def work_one(self, translate):
         with self.connect() as db:
-            row = db.execute("SELECT * FROM jobs WHERE status='pending' OR (status='error' AND retry < ?) ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, rowid LIMIT 1",(time.time(),)).fetchone()
+            row = db.execute("SELECT * FROM jobs WHERE status='pending' OR (status='error' AND retry < ?) ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, priority DESC, rowid LIMIT 1",(time.time(),)).fetchone()
         if row is None: return False
         try:
             title = translate(row['title'])
@@ -114,7 +118,7 @@ def make_server(store, address):
                 for item in items:
                     if not isinstance(item,dict) or any(not isinstance(item.get(k),str) for k in ['id','title','summary']): raise ValueError()
                     if not item['id'] or len(item['id'])>100 or len(item['title'])>500 or len(item['summary'])>1000: raise ValueError()
-                self.reply(200,{i['id']:store.submit(i) for i in items})
+                self.reply(200,{i['id']:store.submit(i,priority=len(items)==1) for i in items})
             except (ValueError,KeyError,TypeError): self.reply(400,{'error':'invalid_request'})
             except sqlite3.Error: self.reply(503,{'error':'translation_unavailable'})
     return ThreadingHTTPServer(address,Handler)
@@ -151,9 +155,23 @@ class Model:
             boundary=min(boundaries,key=lambda match:abs(match.start()-len(text)/2))
             return self.translate_segment(text[:boundary.start()],depth+1)+' '+self.translate_segment(text[boundary.end():],depth+1)
     def translate(self, text):
-        # Keep sentences short; no download-dependent sentence-splitting framework.
-        parts=re.split(r'(?<=[.!?])\s+(?=[A-Z])|\n+',text)
-        return ' '.join(self.translate_segment(p) for p in parts if p.strip())
+        # Copy fenced code verbatim before splitting prose into short sentences.
+        # Retain legacy summaries with a fence immediately after prose and a space.
+        opening=re.compile(r'(?m)(?:^ {0,3}|(?<=\S ))(?P<fence>`{3,}|~{3,})[^\r\n]*\r?\n')
+        parts=[]
+        pos=0
+        while match:=opening.search(text,pos):
+            fence=match['fence']
+            closing=re.compile(r'(?m)^ {0,3}'+re.escape(fence[0])+'{'+str(len(fence))+r',}[ \t]*(?=\r?$)')
+            end=closing.search(text,match.end())
+            if end is None: break
+            parts.extend(self.translate_segment(p) for p in
+                         re.split(r'(?<=[.!?])\s+(?=[A-Z])|\n+',text[pos:match.start()]) if p.strip())
+            parts.append(text[match.start():end.end()])
+            pos=end.end()
+        parts.extend(self.translate_segment(p) for p in
+                     re.split(r'(?<=[.!?])\s+(?=[A-Z])|\n+',text[pos:]) if p.strip())
+        return ' '.join(parts)
 
 if __name__=='__main__':
     import os, threading

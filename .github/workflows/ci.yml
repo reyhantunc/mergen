@@ -27,9 +27,9 @@ jobs:
         run: bash -n run.sh
       - name: Discover all launcher and CI tooling tests
         run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
-      # translation/test_service.py is experimental and intentionally not blocking:
-      # test_sentence_splitting_preserves_multiline_code_verbatim is a known
-      # failure documented in PUBLICATION_NOTES.md. No models are downloaded here.
+      - name: Test translation queue and text preservation without model downloads
+        run: python3 -W error::ResourceWarning -m unittest discover -s translation -p 'test_*.py' -v
+      # Real-model checks require the separately supplied model; they skip here.
 
   backend:
     name: Backend tests and idempotent migrations

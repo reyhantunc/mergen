@@ -24,7 +24,7 @@ void main() {
         ),
       ),
     );
-    await tester.pumpWidget(MergenApp(initialMixed: false, api: api));
+    await tester.pumpWidget(MergenApp(api: api));
     await tester.pumpAndSettle();
     expect(find.text('Mergen Mola'), findsOneWidget);
     await tester.tap(find.text('Mergen Mola'));

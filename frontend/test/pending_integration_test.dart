@@ -31,7 +31,9 @@ void main() {
     testWidgets('registered direct route ${entry.$1} opens real catalogue', (
       t,
     ) async {
-      await t.pumpWidget(MergenApp(api: api(), initialRoute: entry.$1));
+      await t.pumpWidget(
+        MergenApp.legacyMixedHome(api: api(), initialRoute: entry.$1),
+      );
       await t.pumpAndSettle();
       expect(find.byType(entry.$2), findsOneWidget);
       expect(t.takeException(), isNull);
@@ -44,7 +46,9 @@ void main() {
         t.view.devicePixelRatio = 1;
         addTearDown(t.view.resetPhysicalSize);
         addTearDown(t.view.resetDevicePixelRatio);
-        await t.pumpWidget(MergenApp(api: api(), initialMixed: mixed));
+        await t.pumpWidget(
+          MergenApp.legacyMixedHome(api: api(), initialMixed: mixed),
+        );
         await t.pumpAndSettle();
         final link = find.byKey(ValueKey('recommendation-${entry.$1}'));
         await t.ensureVisible(link);
@@ -77,7 +81,7 @@ void main() {
         200,
       ),
     );
-    await t.pumpWidget(MergenApp(api: NewsApi(client: client)));
+    await t.pumpWidget(MergenApp.legacyMixedHome(api: NewsApi(client: client)));
     await t.pumpAndSettle();
     expect(
       find.text((a['translation'] as Map)['title'] as String),

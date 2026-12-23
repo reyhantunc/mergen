@@ -19,7 +19,9 @@ void main() {
           t.view.devicePixelRatio = 1;
           addTearDown(t.view.resetPhysicalSize);
           addTearDown(t.view.resetDevicePixelRatio);
-          await t.pumpWidget(MergenApp(api: news(), initialMixed: mixed));
+          await t.pumpWidget(
+            MergenApp.legacyMixedHome(api: news(), initialMixed: mixed),
+          );
           await t.pumpAndSettle();
           expect(find.text('Türk Büyüklerinden Günün Sözü'), findsOneWidget);
           expect(find.text('Günün Türk Mitolojik Karakteri'), findsOneWidget);

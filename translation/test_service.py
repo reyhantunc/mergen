@@ -59,6 +59,119 @@ class CacheTests(unittest.TestCase):
                 self.assertEqual('ok',json.load(urllib.request.urlopen(base+'/health'))['status'])
             finally: server.shutdown(); server.server_close()
 
+    def test_single_article_http_request_promotes_without_bulk_scan_promotion(self):
+        import json, service, threading, urllib.request
+        with tempfile.TemporaryDirectory() as d:
+            store=service.Store(str(Path(d)/'cache.db'))
+            server=service.make_server(store,('127.0.0.1',0))
+            thread=threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            url='http://127.0.0.1:'+str(server.server_port)+'/translations/batch'
+            items=[{'id':str(i),'title':'Article '+str(i),'summary':''} for i in range(4)]
+            def post(items):
+                request=urllib.request.Request(url,data=json.dumps(items).encode())
+                with urllib.request.urlopen(request,timeout=5) as response:
+                    return json.load(response)
+            try:
+                post(items)
+                post([items[2]])
+                post(items)
+                seen=[]
+                def translate(text):
+                    seen.append(text)
+                    return 'TR '+text
+                store.work_one(translate)
+                self.assertEqual([items[2]['title']],seen)
+                self.assertEqual('ready',post([items[2]])['2']['status'])
+                with store.connect() as db:
+                    priorities={row['id']:row['priority'] for row in db.execute('SELECT id,priority FROM jobs')}
+                self.assertEqual({'0':0,'1':0,'2':1,'3':0},priorities)
+            finally:
+                server.shutdown(); server.server_close(); thread.join()
+
+    def test_existing_cache_schema_migrates_without_losing_jobs(self):
+        import sqlite3, service
+        with tempfile.TemporaryDirectory() as d:
+            path=str(Path(d)/'cache.db')
+            with sqlite3.connect(path) as db:
+                db.execute('CREATE TABLE jobs (id TEXT PRIMARY KEY, fingerprint TEXT, title TEXT, summary TEXT, status TEXT, tr_title TEXT, tr_summary TEXT, error TEXT, retry REAL DEFAULT 0)')
+                db.execute("INSERT INTO jobs VALUES ('old','fingerprint','Original','','ready','Cached','',NULL,0)")
+            db.close()
+            store=service.Store(path)
+            # Reopening an already migrated cache must also be safe.
+            store=service.Store(path)
+            with store.connect() as db:
+                row=db.execute("SELECT * FROM jobs WHERE id='old'").fetchone()
+            self.assertIn('priority',row.keys())
+            self.assertEqual(0,row['priority'])
+            self.assertEqual('ready',row['status'])
+            self.assertEqual('Cached',row['tr_title'])
+
+    def test_reader_priority_survives_bulk_scans_and_runs_before_fifo_backlog(self):
+        import service
+        with tempfile.TemporaryDirectory() as d:
+            store=service.Store(str(Path(d)/'cache.db'))
+            items=[{'id':str(i),'title':'Article '+str(i),'summary':''} for i in range(4)]
+            for item in items: store.submit(item)
+            store.submit(items[2],priority=True)
+            # Both unchanged and refreshed background submissions retain reader intent.
+            for item in items: store.submit(item)
+            items[2]={**items[2],'title':'Updated article'}
+            store.submit(items[2])
+            store=service.Store(store.path)
+            seen=[]
+            def translate(text):
+                seen.append(text)
+                return 'TR '+text
+            store.work_one(translate)
+            self.assertEqual([items[2]['title']],seen)
+            self.assertEqual('ready',store.submit(items[2])['status'])
+            for _ in range(3): store.work_one(translate)
+            self.assertEqual([items[i]['title'] for i in [2,0,1,3]],seen)
+            self.assertFalse(store.work_one(translate))
+
+    def test_reader_priority_uses_fifo_among_promoted_jobs(self):
+        import service
+        with tempfile.TemporaryDirectory() as d:
+            store=service.Store(str(Path(d)/'cache.db'))
+            items=[{'id':str(i),'title':'Article '+str(i),'summary':''} for i in range(3)]
+            for item in items: store.submit(item)
+            for i in [2,1]: store.submit(items[i],priority=True)
+            seen=[]
+            def translate(text):
+                seen.append(text)
+                return text
+            for _ in items: store.work_one(translate)
+            self.assertEqual([items[i]['title'] for i in [1,2,0]],seen)
+
+    def test_reader_priority_preserves_error_backoff_and_pending_first_order(self):
+        import service
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d, patch('service.time.time',return_value=1000) as clock:
+            store=service.Store(str(Path(d)/'cache.db'))
+            failed={'id':'failed','title':'Broken','summary':''}
+            store.submit(failed)
+            def fail(text): raise ValueError('model failed')
+            store.work_one(fail)
+            self.assertEqual('error',store.submit(failed,priority=True)['status'])
+            with store.connect() as db:
+                self.assertEqual(1300,db.execute("SELECT retry FROM jobs WHERE id='failed'").fetchone()['retry'])
+            self.assertFalse(store.work_one(lambda text: text))
+            pending={'id':'pending','title':'New article','summary':''}
+            store.submit(pending)
+            clock.return_value=1400
+            seen=[]
+            def translate(text):
+                seen.append(text)
+                return 'TR '+text
+            store.work_one(translate)
+            self.assertEqual(['New article'],seen)
+            self.assertEqual('error',store.submit(failed)['status'])
+            store.work_one(translate)
+            self.assertEqual(['New article','Broken'],seen)
+            self.assertEqual('ready',store.submit(failed,priority=True)['status'])
+            self.assertFalse(store.work_one(translate))
+
     def test_pending_jobs_run_before_due_failed_retries(self):
         import service
         with tempfile.TemporaryDirectory() as d:
@@ -122,6 +235,80 @@ class CacheTests(unittest.TestCase):
         result=model.translate('The vulnerability allows execution.\n'+code+'\nApply patches.')
         self.assertIn(code,result)
         self.assertIn('izin verir',result)
+
+    def test_embedded_backticks_do_not_close_a_fenced_code_block(self):
+        import service
+        model=service.Model.__new__(service.Model)
+        code='```python\nvalue = "```"\nprint(123)\n```'
+        calls=[]
+        def raw(value):
+            calls.append(value)
+            return value.replace('value','bozuk').replace('print','bozuk').replace('patches','yamalar')
+        model.raw=raw
+        result=model.translate('Apply patches.\n'+code+'\nApply patches.')
+        self.assertEqual(['Apply patches.','Apply patches.'],calls)
+        self.assertIn(code,result)
+        self.assertEqual('Apply yamalar. '+code+' Apply yamalar.',result)
+
+    def test_only_matching_fence_lines_close_code_blocks(self):
+        import service
+        cases=[
+            ('````python', '```\nprint(123)', '`````'),
+            ('~~~python', '```\n~~~ trailing text\nprint(123)', '~~~~'),
+            ('   ```python', '    ```\n``` trailing text\n~~~\nprint(123)', '   ```` \t'),
+            ('````python', 'value = "````"\r\n```\r\nprint(123)', '````'),
+        ]
+        for opener,body,closer in cases:
+            with self.subTest(opener=opener,body=body):
+                newline='\r\n' if '\r\n' in body else '\n'
+                code=opener+newline+body+newline+closer
+                calls=[]
+                def raw(value):
+                    calls.append(value)
+                    return value.replace('print','bozuk').replace('patches','yamalar')
+                model=service.Model.__new__(service.Model)
+                model.raw=raw
+                result=model.translate('Apply patches.\n'+code+'\nApply patches.')
+                self.assertEqual(['Apply patches.','Apply patches.'],calls)
+                self.assertIn(code,result)
+                self.assertEqual('Apply yamalar. '+code+' Apply yamalar.',result)
+
+    def test_1000_character_summary_segments_without_losing_identifiers_or_code(self):
+        import service
+        model=service.Model.__new__(service.Model)
+        code='```js\nconst value = 1;\n// First. Second sentence.\n```'
+        prefix='Microsoft Windows CVE-2026-12345 version 3.14.2 uses `select: false` '
+        prose=prefix+('ordinary prose words '*50)
+        text=prose[:1000-len(code)-1].rstrip()+' '+code
+        text=text.ljust(1000)
+        self.assertEqual(1000,len(text))
+        accepted=[]
+        rejected=[]
+        def raw(value):
+            # Deterministic size-limited adapter exercises the real retry/protection path.
+            self.assertNotIn('```',value)
+            if len(value)>120:
+                rejected.append(value)
+                raise ValueError('segment_too_long')
+            accepted.append(value)
+            return value.strip()
+        model.raw=raw
+        result=model.translate(text)
+        self.assertTrue(rejected)
+        self.assertGreater(len(accepted),1)
+        self.assertEqual(text.rstrip(),result)
+        for token in ['Microsoft Windows','CVE-2026-12345','3.14.2','`select: false`',code]:
+            self.assertIn(token,result)
+
+    def test_1000_character_unbreakable_prose_fails_instead_of_truncating(self):
+        import service
+        model=service.Model.__new__(service.Model)
+        def raw(value):
+            if len(value)>120: raise ValueError('segment_too_long')
+            return value
+        model.raw=raw
+        with self.assertRaisesRegex(ValueError,'^segment_too_long$'):
+            model.translate('a'*1000)
 
     def test_fenced_code_is_never_translated_even_when_model_rejects_it(self):
         import service
@@ -202,8 +389,8 @@ class HttpReliabilityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             store=service.Store(str(Path(d)/'cache.db'))
             submit=store.submit
-            def delayed_submit(item):
-                result=submit(item)
+            def delayed_submit(item, priority=False):
+                result=submit(item,priority=priority)
                 entered.set()
                 if not release.wait(5): raise RuntimeError('test release timed out')
                 return result

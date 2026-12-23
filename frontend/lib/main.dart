@@ -40,12 +40,29 @@ class MergenApp extends StatelessWidget {
     super.key,
     NewsApi? api,
     SuperLigApi? sportsApi,
+    this.initialRoute,
+    this.loadThemePreferences,
+  }) : api = api ?? NewsApi(),
+       _providedSportsApi = sportsApi,
+       initialMixed = false,
+       loadHomePreferences = null,
+       _legacyMixedHome = false;
+
+  /// Reversible archive entry point for mixed-layout regression tests only.
+  /// The real main() and normal constructor never load the old layout choice.
+  @visibleForTesting
+  MergenApp.legacyMixedHome({
+    super.key,
+    NewsApi? api,
+    SuperLigApi? sportsApi,
     this.initialMixed = mixedHomeDefault,
     this.initialRoute,
     this.loadHomePreferences,
     this.loadThemePreferences,
   }) : api = api ?? NewsApi(),
-       _providedSportsApi = sportsApi;
+       _providedSportsApi = sportsApi,
+       _legacyMixedHome = true;
+  final bool _legacyMixedHome;
   final NewsApi api;
   final bool initialMixed;
   final String? initialRoute;
@@ -53,6 +70,7 @@ class MergenApp extends StatelessWidget {
   final ThemePreferenceLoader? loadThemePreferences;
   Widget home({bool forceClassic = false, String? initialCategory}) =>
       HomeShell(
+        classicOnly: !_legacyMixedHome,
         initialMixed: initialMixed,
         forceClassic: forceClassic,
         loadPreferences: loadHomePreferences,
@@ -88,7 +106,9 @@ class MergenApp extends StatelessWidget {
           return MaterialPageRoute<void>(
             settings: settings,
             builder: (_) => cached is Article && cached.id == id
-                ? ArticleDetailPage(article: cached)
+                ? cached.isEnglish && cached.translationStatus == 'pending'
+                    ? ArticleDetailLoader(api: api, id: id, initialArticle: cached)
+                    : ArticleDetailPage(article: cached)
                 : ArticleDetailLoader(api: api, id: id),
           );
         }

@@ -12,7 +12,7 @@ void main() {
   for (final mixed in [true, false]) {
     testWidgets('real home exposes separate series and books sections mixed=$mixed', (tester) async {
       final api = NewsApi(client: MockClient((request) async => http.Response.bytes(utf8.encode(request.url.path.endsWith('categories') ? '[]' : '{"items":[],"total":0,"page":1,"pageSize":20}'), 200)));
-      await tester.pumpWidget(MergenApp(api: api, initialMixed: mixed));
+      await tester.pumpWidget(MergenApp.legacyMixedHome(api: api, initialMixed: mixed));
       await tester.pumpAndSettle();
       expect(find.byType(RecommendationLinks), findsOneWidget);
       expect(find.byKey(const ValueKey('recommendation-/diziler')), findsOneWidget);

@@ -45,7 +45,6 @@ void main() {
     (tester) async {
       await tester.pumpWidget(
         MergenApp(
-          initialMixed: false,
           api: NewsApi(
             client: MockClient(
               (_) async => http.Response.bytes(utf8.encode('{}'), 503),

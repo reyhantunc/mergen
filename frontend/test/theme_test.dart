@@ -6,7 +6,6 @@ import 'package:http/testing.dart';
 import 'package:mergen_frontend/api.dart';
 import 'package:mergen_frontend/main.dart';
 import 'package:mergen_frontend/discover/artwork.dart';
-import 'package:mergen_frontend/home/mixed_home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api_test.dart' show pageBody;
@@ -62,14 +61,14 @@ void main() {
       await t.tap(find.text('Açık tema'));
       await t.pumpAndSettle();
       expect(
-        Theme.of(t.element(find.byType(MixedHome))).brightness,
+        Theme.of(t.element(find.byType(NewsHome))).brightness,
         Brightness.light,
       );
       expect(find.textContaining('Tema yalnızca bu oturumda'), findsOneWidget);
       await t.tap(find.text('Koyu tema'));
       await t.pumpAndSettle();
       expect(
-        Theme.of(t.element(find.byType(MixedHome))).brightness,
+        Theme.of(t.element(find.byType(NewsHome))).brightness,
         Brightness.dark,
       );
       await t.pumpWidget(const SizedBox());
@@ -92,7 +91,7 @@ void main() {
     pending.complete(await SharedPreferences.getInstance());
     await t.pumpAndSettle();
     expect(
-      Theme.of(t.element(find.byType(MixedHome))).brightness,
+      Theme.of(t.element(find.byType(NewsHome))).brightness,
       Brightness.dark,
     );
     expect(
@@ -202,18 +201,23 @@ void main() {
       await t.pumpWidget(MergenApp(api: news()));
       await t.pumpAndSettle();
       expect(
-        Theme.of(t.element(find.byType(MixedHome))).brightness,
+        Theme.of(t.element(find.byType(NewsHome))).brightness,
         Brightness.dark,
       );
       expect(find.text('Açık tema'), findsOneWidget);
       await t.tap(find.text('Açık tema'));
       await t.pumpAndSettle();
-      final theme = Theme.of(t.element(find.byType(MixedHome)));
+      final theme = Theme.of(t.element(find.byType(NewsHome)));
       expect(theme.brightness, Brightness.light);
       expect(theme.scaffoldBackgroundColor.computeLuminance(), greaterThan(.9));
       expect(theme.colorScheme.onSurface.computeLuminance(), lessThan(.15));
       final panel = t.widget<Container>(
-        find.byKey(const ValueKey('panel-Haber')),
+        find
+            .descendant(
+              of: find.byType(ArticleCard),
+              matching: find.byType(Container),
+            )
+            .first,
       );
       expect((panel.decoration! as BoxDecoration).color, Colors.white);
       expect(find.text('Koyu tema'), findsOneWidget);

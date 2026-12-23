@@ -43,7 +43,6 @@ void main() {
     await desktop(tester);
     await tester.pumpWidget(
       MergenApp(
-        initialMixed: false,
         api: NewsApi(
           client: MockClient(
             (request) async => jsonResponse(
@@ -73,7 +72,6 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       MergenApp(
-        initialMixed: false,
         api: NewsApi(
           client: MockClient(
             (request) async => jsonResponse(
@@ -106,7 +104,6 @@ void main() {
     final pending = Completer<http.Response>();
     await tester.pumpWidget(
       MergenApp(
-        initialMixed: false,
         api: NewsApi(
           client: MockClient((request) async {
             if (request.url.path.endsWith('categories')) {
@@ -197,7 +194,6 @@ void main() {
       final requests = <Uri>[];
       await tester.pumpWidget(
         MergenApp(
-          initialMixed: false,
           api: NewsApi(
             client: MockClient((request) async {
               if (request.url.path.endsWith('categories')) {
@@ -251,7 +247,6 @@ void main() {
     await desktop(tester);
     await tester.pumpWidget(
       MergenApp(
-        initialMixed: false,
         api: NewsApi(
           client: MockClient(
             (request) async => jsonResponse(
@@ -275,7 +270,6 @@ void main() {
     var fail = true;
     await tester.pumpWidget(
       MergenApp(
-        initialMixed: false,
         api: NewsApi(
           client: MockClient((request) async {
             if (request.url.path.endsWith('categories')) {
@@ -303,7 +297,6 @@ void main() {
       final requests = <Uri>[];
       await tester.pumpWidget(
         MergenApp(
-          initialMixed: false,
           api: NewsApi(
             client: MockClient((request) async {
               if (request.url.path.endsWith('categories')) {
@@ -342,7 +335,6 @@ void main() {
     await desktop(tester);
     await tester.pumpWidget(
       MergenApp(
-        initialMixed: false,
         api: NewsApi(
           client: MockClient(
             (request) async => jsonResponse(

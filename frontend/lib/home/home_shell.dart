@@ -12,26 +12,28 @@ const homePreferenceKey = 'mergen.mixed-home.v1';
 
 typedef HomePreferenceLoader = Future<SharedPreferences> Function();
 
-/// Only the root respects the stored experiment preference. Named news routes
-/// always start classic, so storage can never lock visitors out of the archive.
+/// Production is classic-only and never reads or writes the archived layout
+/// preference. The legacy test entry point retains the reversible experiment.
 class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
     required this.classicBuilder,
     required this.mixedBuilder,
+    this.classicOnly = false,
     this.initialMixed = mixedHomeDefault,
     this.forceClassic = false,
     this.loadPreferences,
   });
   final WidgetBuilder classicBuilder, mixedBuilder;
-  final bool initialMixed, forceClassic;
+  final bool initialMixed, forceClassic, classicOnly;
   final HomePreferenceLoader? loadPreferences;
   @override
   State<HomeShell> createState() => _HomeShellState();
 }
 
 class _HomeShellState extends State<HomeShell> {
-  late bool mixed = !widget.forceClassic && widget.initialMixed;
+  late bool mixed =
+      !widget.classicOnly && !widget.forceClassic && widget.initialMixed;
   bool storageUnavailable = false;
   SharedPreferences? preferences;
   int revision = 0;
@@ -39,7 +41,7 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
-    load();
+    if (!widget.classicOnly) load();
   }
 
   Future<void> load() async {
@@ -103,18 +105,19 @@ class _HomeShellState extends State<HomeShell> {
                     'MERGEN / Klasik haber görünümü',
                     style: TextStyle(fontSize: 12),
                   ),
-                TextButton.icon(
-                  onPressed: toggle,
-                  icon: Icon(
-                    mixed
-                        ? Icons.view_agenda_outlined
-                        : Icons.dashboard_outlined,
-                    size: 18,
+                if (!widget.classicOnly)
+                  TextButton.icon(
+                    onPressed: toggle,
+                    icon: Icon(
+                      mixed
+                          ? Icons.view_agenda_outlined
+                          : Icons.dashboard_outlined,
+                      size: 18,
+                    ),
+                    label: Text(
+                      mixed ? 'Klasik görünüme dön' : 'Yeni ana sayfayı dene',
+                    ),
                   ),
-                  label: Text(
-                    mixed ? 'Klasik görünüme dön' : 'Yeni ana sayfayı dene',
-                  ),
-                ),
                 if (ThemePreferenceScope.maybeOf(context) case final theme?)
                   TextButton.icon(
                     onPressed: theme.toggle,

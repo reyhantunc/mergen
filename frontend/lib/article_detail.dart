@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -36,21 +38,72 @@ String articleDate(DateTime value) {
 }
 
 class ArticleDetailLoader extends StatefulWidget {
-  const ArticleDetailLoader({super.key, required this.api, required this.id});
+  const ArticleDetailLoader({
+    super.key,
+    required this.api,
+    required this.id,
+    this.initialArticle,
+  });
   final NewsApi api;
   final String id;
+  final Article? initialArticle;
   @override
   State<ArticleDetailLoader> createState() => _ArticleDetailLoaderState();
 }
 
 class _ArticleDetailLoaderState extends State<ArticleDetailLoader> {
-  late Future<Article?> article = widget.api.article(widget.id);
+  Timer? _refresh;
+  int _refreshes = 0;
+  late Article? _current = widget.initialArticle;
+  late Future<Article?> article;
+
+  @override
+  void initState() {
+    super.initState();
+    article = _current == null ? _fetch() : Future.value(_current);
+    if (_current != null) _scheduleRefresh();
+  }
+
+  void _scheduleRefresh() {
+    if (_refreshes < 12 &&
+        _current?.isEnglish == true &&
+        _current?.translationStatus == 'pending') {
+      _refresh = Timer(const Duration(seconds: 5), () {
+        _refreshes++;
+        setState(() {
+          article = _fetch();
+        });
+      });
+    }
+  }
+
+  Future<Article?> _fetch() async {
+    try {
+      final updated = await widget.api.article(widget.id);
+      if (updated != null) {
+        _current = updated;
+        if (mounted) _scheduleRefresh();
+      }
+      return _current;
+    } catch (_) {
+      // A refresh failure must not replace the readable source with an error.
+      // Initial failures still use the normal loading/error/retry screen.
+      if (_current == null) rethrow;
+      return _current;
+    }
+  }
+
+  @override
+  void dispose() {
+    _refresh?.cancel();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) => FutureBuilder<Article?>(
     future: article,
     builder: (context, state) {
-      if (state.connectionState == ConnectionState.done && state.hasData) {
-        return ArticleDetailPage(article: state.data!);
+      if (_current != null) {
+        return ArticleDetailPage(article: _current!);
       }
       return Scaffold(
         appBar: AppBar(title: const Text('Haber özeti')),
@@ -77,7 +130,7 @@ class _ArticleDetailLoaderState extends State<ArticleDetailLoader> {
                   ),
                   TextButton(
                     onPressed: () => setState(() {
-                      article = widget.api.article(widget.id);
+                      article = _fetch();
                     }),
                     child: const Text('Tekrar dene'),
                   ),

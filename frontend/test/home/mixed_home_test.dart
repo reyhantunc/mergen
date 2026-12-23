@@ -38,7 +38,7 @@ void main() {
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
-    await t.pumpWidget(MergenApp(api: news()));
+    await t.pumpWidget(MergenApp.legacyMixedHome(api: news()));
     await t.pumpAndSettle();
     final labels = ['Haber', 'Spor', 'Oyun', 'Test'];
     final top = ['Süper Lig', 'Oyun', 'Atatürk'];
@@ -135,7 +135,7 @@ void main() {
           );
         }),
       );
-      await t.pumpWidget(MergenApp(api: api));
+      await t.pumpWidget(MergenApp.legacyMixedHome(api: api));
       await t.pumpAndSettle();
       for (var i = 0; i < 3; i++) {
         expect(find.text('Test başlık $i'), findsOneWidget);
@@ -182,7 +182,7 @@ void main() {
     'toggle persists only namespaced home preference and survives reload',
     (t) async {
       SharedPreferences.setMockInitialValues({'mola.keep': 'untouched'});
-      await t.pumpWidget(MergenApp(api: news()));
+      await t.pumpWidget(MergenApp.legacyMixedHome(api: news()));
       await t.pumpAndSettle();
       await t.tap(find.text('Klasik görünüme dön'));
       await t.pumpAndSettle();
@@ -191,7 +191,7 @@ void main() {
       expect(prefs.getBool(homePreferenceKey), false);
       expect(prefs.getString('mola.keep'), 'untouched');
       await t.pumpWidget(const SizedBox());
-      await t.pumpWidget(MergenApp(api: news()));
+      await t.pumpWidget(MergenApp.legacyMixedHome(api: news()));
       await t.pumpAndSettle();
       expect(find.byType(NewsHome), findsOneWidget);
       await t.tap(find.text('Yeni ana sayfayı dene'));
@@ -204,7 +204,7 @@ void main() {
     t,
   ) async {
     await t.pumpWidget(
-      MergenApp(
+      MergenApp.legacyMixedHome(
         api: news(),
         loadHomePreferences: () async => throw StateError('denied'),
       ),
@@ -224,7 +224,9 @@ void main() {
       t,
     ) async {
       SharedPreferences.setMockInitialValues({homePreferenceKey: true});
-      await t.pumpWidget(MergenApp(api: news(), initialRoute: route));
+      await t.pumpWidget(
+        MergenApp.legacyMixedHome(api: news(), initialRoute: route),
+      );
       await t.pumpAndSettle();
       expect(find.byType(NewsHome), findsOneWidget);
       expect(find.byType(MixedHome), findsNothing);
@@ -247,7 +249,7 @@ void main() {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);
       addTearDown(t.view.resetDevicePixelRatio);
-      await t.pumpWidget(MergenApp(api: news()));
+      await t.pumpWidget(MergenApp.legacyMixedHome(api: news()));
       await t.pumpAndSettle();
       final heading = find.descendant(
         of: find.byKey(ValueKey('panel-${section.$1}')),
@@ -270,7 +272,7 @@ void main() {
     });
   }
   testWidgets('catalog game launches its real playable builder', (t) async {
-    await t.pumpWidget(MergenApp(api: news()));
+    await t.pumpWidget(MergenApp.legacyMixedHome(api: news()));
     await t.pumpAndSettle();
     await t.ensureVisible(find.text('Günün Kelimesi').first);
     await t.tap(find.text('Günün Kelimesi').first);
@@ -290,7 +292,7 @@ void main() {
     await t.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-        child: MergenApp(api: news()),
+        child: MergenApp.legacyMixedHome(api: news()),
       ),
     );
     await t.pumpAndSettle();
@@ -322,7 +324,7 @@ void main() {
           return jsonResponse(pageBody());
         }),
       );
-      await t.pumpWidget(MergenApp(api: api));
+      await t.pumpWidget(MergenApp.legacyMixedHome(api: api));
       await t.pump();
       expect(find.text('Haberler yükleniyor…'), findsOneWidget);
       pending.complete(http.Response('failed', 503));
@@ -347,7 +349,10 @@ void main() {
   testWidgets('late preference load cannot override user selection', (t) async {
     final pending = Completer<SharedPreferences>();
     await t.pumpWidget(
-      MergenApp(api: news(), loadHomePreferences: () => pending.future),
+      MergenApp.legacyMixedHome(
+        api: news(),
+        loadHomePreferences: () => pending.future,
+      ),
     );
     await t.pump();
     await t.tap(find.text('Klasik görünüme dön'));
@@ -378,7 +383,7 @@ void main() {
         );
       }),
     );
-    await t.pumpWidget(MergenApp(api: api));
+    await t.pumpWidget(MergenApp.legacyMixedHome(api: api));
     await t.pumpAndSettle();
     await t.ensureVisible(find.text('Kurgusal test haberi'));
     await t.tap(find.text('Kurgusal test haberi'));
@@ -409,7 +414,7 @@ void main() {
           return pendingNews.future;
         }),
       );
-      await t.pumpWidget(MergenApp(api: api));
+      await t.pumpWidget(MergenApp.legacyMixedHome(api: api));
       await t.pump();
       void aligned() {
         final rects = ['Haber', 'Spor', 'Oyun', 'Test']
@@ -442,7 +447,7 @@ void main() {
   );
 
   testWidgets('lower game shortcut opens a different playable game', (t) async {
-    await t.pumpWidget(MergenApp(api: news()));
+    await t.pumpWidget(MergenApp.legacyMixedHome(api: news()));
     await t.pumpAndSettle();
     final game = find.descendant(
       of: find.byKey(const ValueKey('panel-Oyun')),
@@ -457,7 +462,7 @@ void main() {
   testWidgets('featured game is not repeated in the lower game catalogue', (
     t,
   ) async {
-    await t.pumpWidget(MergenApp(api: news()));
+    await t.pumpWidget(MergenApp.legacyMixedHome(api: news()));
     await t.pumpAndSettle();
     final top = find.byKey(const ValueKey('top-Oyun'));
     final lower = find.byKey(const ValueKey('panel-Oyun'));
@@ -525,7 +530,7 @@ void main() {
           );
         }),
       );
-      await t.pumpWidget(MergenApp(api: api));
+      await t.pumpWidget(MergenApp.legacyMixedHome(api: api));
       await t.pumpAndSettle();
       final top = find.byKey(const ValueKey('top-Süper Lig'));
       final lower = find.byKey(const ValueKey('panel-Spor'));
@@ -560,7 +565,9 @@ void main() {
   );
 
   testWidgets('initial classic override is available for fallback', (t) async {
-    await t.pumpWidget(MergenApp(api: news(), initialMixed: false));
+    await t.pumpWidget(
+      MergenApp.legacyMixedHome(api: news(), initialMixed: false),
+    );
     await t.pumpAndSettle();
     expect(find.byType(NewsHome), findsOneWidget);
   });

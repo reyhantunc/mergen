@@ -17,7 +17,7 @@ void main() {
         t.view.devicePixelRatio = 1;
         addTearDown(t.view.resetPhysicalSize);
         addTearDown(t.view.resetDevicePixelRatio);
-        await t.pumpWidget(MergenApp(api: news()));
+        await t.pumpWidget(MergenApp.legacyMixedHome(api: news()));
         await t.pumpAndSettle();
         final brand = find.byKey(const ValueKey('mergen-brand'));
         expect(brand, findsOneWidget);
@@ -61,7 +61,7 @@ void main() {
     await t.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-        child: MergenApp(api: news()),
+        child: MergenApp.legacyMixedHome(api: news()),
       ),
     );
     await t.pumpAndSettle();

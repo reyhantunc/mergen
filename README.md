@@ -8,7 +8,7 @@ Bu depo yerel geliştirme önizlemesidir. Kaynak kodunun herkese açık paylaş�
 
 - Gündem, spor, magazin, teknoloji, sağlık, yazılım ve siber güvenlik akışları; kategori filtresi, arama ve haber detayları.
 - TRT Haber, NTV, Habertürk, Webrazzi, CISA KEV ve GitHub Security Advisories adaptörleri. Kaynak erişimi ve içerik miktarı dış servislerin durumuna bağlıdır.
-- Klasik/karma ana sayfa, kalıcı açık/koyu tema tercihi.
+- Klasik haber ana sayfası, kalıcı açık/koyu tema tercihi. Önceki karma ana sayfa normal uygulamadan kaldırılmıştır; eski tarayıcı tercihi bu görünümü yeniden açmaz.
 - TFF kaynaklı Süper Lig köşesi; kaynaklı Atatürk ve günlük kültür içerikleri.
 - Yerel oyunlar, karar araçları, 40 eğlencelik test ve astroloji bölümü. Astroloji ve testler bilimsel değerlendirme veya sağlık tavsiyesi değildir.
 - Ayrı dizi, film ve kitap öneri sayfaları.
@@ -110,7 +110,7 @@ RSS / Atom / güvenlik JSON kaynakları
 
 ## Bilinen sınırlar
 
-- Yerel Compose kurulumunda çeviri servisi varsayılan olarak **kapalıdır**. İngilizce özgün içerik okunabilir; Türkçe çeviri mevcutmuş gibi gösterilmez. `translation` deneysel kodu kaynak incelemesi için dahil edilmiştir, hazır ürün garantisi verilmez. Mevcut çeviri testinde çok satırlı kod bloğunun birebir korunması başarısızdır; model gerektiren iki test model yoksa atlanır. Model dosyaları bu depoda dağıtılmaz ve `run.sh` tarafından indirilmez.
+- Yerel Compose kurulumunda çeviri servisi varsayılan olarak **kapalıdır**. İngilizce özgün içerik okunabilir; Türkçe çeviri mevcutmuş gibi gösterilmez. `translation` deneysel kodu kaynak incelemesi için dahil edilmiştir, hazır ürün garantisi verilmez. Kuyruk, okuyucu önceliği ve kod bloğu koruma testleri CI'da çalışır; model gerektiren iki test model yoksa atlanır. Model dosyaları bu depoda dağıtılmaz ve `run.sh` tarafından indirilmez. Normal API/web dağıtım paketi ayrı çeviri servisi imajını güncellemez.
 - Yönetim altyapısı kaynakta bulunur; bu başlangıç betiği yönetici hesabı/parolası oluşturmaz. Tamamlanmış yönetim arayüzü veya internetten erişilebilir güvenli yönetim kurulumu olduğu iddia edilmez.
 - Alan adı, HTTPS, kamuya açık sunucu sertleştirmesi, yedekleme/geri yükleme ve izleme bu yerel başlangıç betiğinin kapsamı değildir.
 - Haber görselleri varsa haberin kendi kaynak bağlantısından yüklenir; kaynak kullanım koşulları ayrıca değerlendirilmelidir. Kaynaklara erişim, yeniden yayın için sınırsız izin anlamına gelmez.
