@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'api.dart';
 
@@ -65,49 +64,6 @@ class ArticleBilingualPreview extends StatelessWidget {
             _ => 'Türkçe çeviri şu anda kullanılamıyor. Özgün metin korunuyor.',
           }),
         if (translated && !compact) ...[
-          if (!article.translationReady) ...[
-            const SizedBox(height: 14),
-            const Text(
-              'İsteğe bağlı dış hizmet: Google Translate yeni sekmede açılır. '
-              'Yalnızca tıkladığınızda görünen özgün başlık ve kısa kaynak açıklaması '
-              'Google’a gönderilir; Mergen içinde çeviri sağlamaz.',
-            ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                onPressed: () async {
-                  var opened = false;
-                  try {
-                    opened = await launchUrl(
-                      Uri.https('translate.google.com', '/', {
-                        'sl': 'en',
-                        'tl': 'tr',
-                        'op': 'translate',
-                        'text': showSummary && article.summary.isNotEmpty
-                            ? '${article.title}\n\n${article.summary}'
-                            : article.title,
-                      }),
-                      mode: LaunchMode.externalApplication,
-                      webOnlyWindowName: '_blank',
-                    );
-                  } catch (_) {
-                    // Blocked popups/platform failures must keep originals readable.
-                  }
-                  if (!opened && context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Google Translate açılamadı. Tarayıcı izinlerinizi kontrol edin.',
-                        ),
-                      ),
-                    );
-                  }
-                },
-                icon: const Icon(Icons.open_in_new),
-                label: const Text('Google Translate ile aç'),
-              ),
-            ),
-          ],
           const SizedBox(height: 14),
           Text(
             'Yerel otomatik çeviri (QuickMT · CC BY 4.0) hata içerebilir; teknik kararlar için özgün kaynağı doğrulayın.',

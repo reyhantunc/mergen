@@ -15,6 +15,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(NewsHome), findsOneWidget);
     expect(find.byType(MixedHome), findsNothing);
+    expect(find.textContaining('Klasik haber görünümü'), findsNothing);
     expect(find.text('Yeni ana sayfayı dene'), findsNothing);
     expect(find.text('Klasik görünüme dön'), findsNothing);
     expect(t.takeException(), isNull);

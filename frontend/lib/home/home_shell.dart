@@ -102,7 +102,7 @@ class _HomeShellState extends State<HomeShell> {
                   const MergenBrand(key: ValueKey('mergen-brand'))
                 else
                   const Text(
-                    'MERGEN / Klasik haber görünümü',
+                    'MERGEN',
                     style: TextStyle(fontSize: 12),
                   ),
                 if (!widget.classicOnly)

@@ -31,6 +31,6 @@ Bekleyen işler, süresi dolmuş hata tekrarlarından önce işlenir. Tek haberl
 
 Haber detayı, bekleyen İngilizce içeriği her tamamlanan isteğin ardından 5 saniye bekleyerek en fazla 12 kez yeniler. Hata/404, tamamlanma veya sayfadan ayrılma yeni istekleri durdurur; özgün metin okunabilir kalır. Aktif bir model işi kesilmediği ve kaynaklar sınırlı olduğu için belirli bir tamamlanma süresi garanti edilmez.
 
-Türkçe çeviri hazır değilse haber detayında isteğe bağlı `Google Translate ile aç` düğmesi bulunur. Yalnızca düğmeye tıklandığında görünen İngilizce başlık ve kısa kaynak açıklaması Google'a gönderilerek yeni sekmede açılır. Otomatik dış hizmet çağrısı veya ücretli API kullanılmaz; bu seçenek Mergen içinde tamamlanmış çeviri anlamına gelmez. Bağlantının açılması Google hizmetinin her cihaz/ağda erişilebilirliğini veya çeviri kalitesini garanti etmez.
+Türkçe çeviri haber detayının içinde, değiştirilmemiş İngilizce özgün metnin yanında gösterilir. Harici Google Translate bağlantısı veya gömülü dış site kullanılmaz; yalnızca Mergen'in kendi API'si ve yerel çeviri servisi kullanılır. Bekleme/hata durumlarında çeviri uydurulmaz. `Kaynağa git` bağlantısı özgün kaynağı açmak için ayrı ve isteğe bağlı kalır.
 
 Normal GitHub API/web release paketi bu ayrı servis imajını içermez. Kaynak kodu göndermek, çeviri servisini canlıda güncellemek anlamına gelmez; ayrıca onaylı ve geri alınabilir servis dağıtımı gerekir.
