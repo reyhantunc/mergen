@@ -26,11 +26,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&head_sha=$GITHUB_SHA&status=completed&per_page=100" |
+          # Filter status locally: the API's completed filter can omit a finished run.
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&head_sha=$GITHUB_SHA&per_page=100" |
             jq -r --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
               [.workflow_runs[] | select(.head_sha == $sha and .head_branch == "main"
               and .head_repository.full_name == $repo and .path == ".github/workflows/ci.yml"
-              and .conclusion == "success" and (.event == "push" or .event == "workflow_dispatch"))]
+              and .status == "completed" and .conclusion == "success"
+              and (.event == "push" or .event == "workflow_dispatch"))]
               | max_by(.id).id // empty')
           test -n "$run_id" || { echo 'Wait for a successful CI run for this main commit, then start a NEW deployment run.' >&2; exit 1; }
           echo "ci_run_id=$run_id" >> "$GITHUB_OUTPUT"
